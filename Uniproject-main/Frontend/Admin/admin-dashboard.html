@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Meta and Title -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin </title>
+
+    <!-- External CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3976/3976631.png">
+
+    <!-- External JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* General Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #660000 0%, #910202 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: white;
+        
+      }
+
+        .custom-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #a0aec0;
+            border-radius: 3px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background-color: #800000;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem ;
+            margin-top: 8%;
+            transition: background-color 0.2s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-link i {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1.5rem 1rem;
+            background-color: #5f0101;
+        }
+
+        .profile-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!--loading overlay-->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto mb-4"></div>
+            <p class="text-lg font-semibold text-gray-800">Clearing Unit Data...</p>
+            <p class="text-sm text-gray-600 mt-2">This may take a few moments</p>
+        </div>
+    </div>
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 flex flex-col">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> UniProject
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="flex-grow">
+                <a href="#" class="sidebar-link active" section="dashboard">
+                    <i class="fas fa-home"></i><span>Dashboard</span>
+                </a>
+                <a href="#" id="students-link" class="sidebar-link" section="students-section">
+                    <i class="fas fa-users"></i><span>Students</span>
+                </a>
+                <a href="#" id="supervisors-link" class="sidebar-link" section="supervisors-section">
+                    <i class="fas fa-users"></i><span>Supervisors</span>
+                </a>
+                <a href="#" id="projects-link" class="sidebar-link" section="projects-section">
+                    <i class="fas fa-chart-bar"></i><span>Projects</span>
+                </a>
+                <a href="#" id="assignments-link" class="sidebar-link" section="assignments-section">
+                    <i class="fas fa-clipboard"></i><span>Assign</span>
+                </a>
+                <a href="#" id="units-link" class="sidebar-link" section="units-section">
+                    <i class="fas fa-book"></i><span>Units</span>
+                </a>
+                <a href="#" id="clear-unit-link" class="sidebar-link" section="clear-unit-section">
+                    <i class="fas fa-trash"></i><span>Clear Unit</span>
+                </a>
+            </nav>
+
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="flex items-center mb-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/17360/17360744.png"alt="Profile" class="w-10 h-10 rounded-full mr-3">
+                    
+                    <div>
+                        <div class="font-semibold">ADMIN</div>
+                        <div class="text-sm text-gray-300">Admin</div>
+                    </div>
+                </div>
+                <a href="#" id="logout-link" class="text-sm hover:underline">Logout</a>
+            </div>
+        </aside> 
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+            <div class="container mx-auto px-6 py-8">
+             
+                <header>
+                <!-- Section Titles -->
+                <h2 id="section-title" class="text-2xl font-bold  mb-2">(Admin) Dashboard</h2>
+               </header>
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Students Card -->
+                    <div class="total-students bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+                         <h3 class="text-lg font-semibold text-gray-700">Total Students</h3>
+                     <p style="color: #d4a303;" class="text-3xl font-bold text-blue-600">0</p>
+    
+</div>
+
+<!-- Active Projects Card -->
+<div class="active-projects bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+    <h3 class="text-lg font-semibold text-gray-700">Active Projects</h3>
+    <p style="color: #d4a303;" class="text-3xl font-bold text-blue-600">0</p>
+    
+</div>
+
+<!-- Completed Projects Card -->
+<div class="completed-projects bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+    <h3 class="text-lg font-semibold text-gray-700">Completed Projects</h3>
+    <p style="color: #d4a303;" class="text-3xl font-bold text-blue-600">0</p>
+    
+</div>
+
+<!-- Total Supervisors Card -->
+<div class="total-supervisors bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+    <h3 class="text-lg font-semibold text-gray-700">Total Supervisors</h3>
+    <p style="color: #d4a303;" class="text-3xl font-bold text-blue-600">0</p>
+    
+</div>
+
+</div>
+
+                    <!-- Charts for Project Progress and Milestone Completion -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-800">Project Progress</h3>
+                            <canvas id="projectChart"></canvas>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-800">Milestone Completion</h3>
+                            <div id="milestone-completion" class="space-y-4">
+                                <!-- Milestone data will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students-section" class="section">
+                    <div class="container mx-auto px-4 py-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Manage Students</h2>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <input type="text" id="student-search" placeholder="Search students..." class="border rounded px-4 py-2 w-64">
+                                <button id="add-student" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">Add New Student</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table id="students-table" class="w-full">
+                                    <thead>
+                                        <tr class="bg-gray-100">
+                                            <th class="text-left py-3 px-4 font-semibold text-sm">Admission Number</th>
+                                            <th class="text-left py-3 px-4 font-semibold text-sm">Name</th>
+                                            <th class="text-left py-3 px-4 font-semibold text-sm">Email</th>
+                                            <th class="text-left py-3 px-4 font-semibold text-sm">UNIT</th>
+                                            <th class="text-left py-3 px-4 font-semibold text-sm">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Student data will be populated here by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-sm text-gray-600">Total students: <span id="student-count">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                                <!--student registration module-->
+                    <div id="add-student-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+                        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                            <div class="mt-3 text-center">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Add New Student</h3>
+                                <form id="add-student-form" class="mt-2 text-left">
+                                    <div class="mb-4">
+                                        <label for="admissionNumber" class="block text-gray-700 text-sm font-bold mb-2">Admission Number</label>
+                                        <input type="text" id="admissionNumber" name="admissionNumber" placeholder="e.g. INTE/M/1234/09/21" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                                        <input type="text" id="name" name="name" placeholder="e.g. JOHN WAMOJA" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                        <input type="email" id="email" name="email" placeholder="student@example.com" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="unit" class="block text-gray-700 text-sm font-bold mb-2">UNIT</label>
+                                        <select id="unit" name="unit" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline ">
+                                            <option>INTE 412</option>
+                                            <option>BBIT 312</option>
+                                            <option> CS 413</option>
+                                            <option>BMIT 414</option>
+                                        </select>
+                                        
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                            Add Student
+                                        </button>
+                                        <button type="button" id="close-modal" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!--Student details Edit Modal-->
+                    <div id="edit-student-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+                        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                            <div class="mt-3 text-center">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Edit Student</h3>
+                                <form id="edit-student-form" class="mt-2">
+                                    <input type="hidden" id="edit-student-id">
+                                    <div class="mb-4">
+                                        <label for="edit-admission-number" class="block text-gray-700 text-sm font-bold mb-2">Admission Number</label>
+                                        <input type="text" id="edit-admission-number" name="admissionNumber" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="edit-name" class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                                        <input type="text" id="edit-name" name="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="edit-email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                        <input type="email" id="edit-email" name="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="edit-unit" class="block text-gray-700 text-sm font-bold mb-2">UNIT</label>
+                                        <input type="text" id="edit-unit" name="unit" placeholder="Leave black to keep the current one" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                            Save Changes
+                                        </button>
+                                        <button type="button" id="close-edit-modal" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Supervisors Section -->
+                <div id="supervisors-section" class="section hidden">
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Manage Supervisors</h2>
+        
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <button id="add-supervisor" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    Add New Supervisor
+                </button>
+                <input type="text" id="supervisor-search" placeholder="Search supervisors..." class="border rounded py-2 px-3">
+            </div>
+
+            <div class="overflow-x-auto">
+                <table id="supervisors-table" class="min-w-full bg-white">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="py-2 px-4 text-left">Name</th>
+                            <th class="py-2 px-4 text-left">Email</th>
+                            <th class="py-2 px-4 text-left">UNIT</th>
+                            <th class="py-2 px-4 text-left">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Supervisor rows will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4">
+                <span class="text-sm text-gray-600">Total supervisors: <span id="supervisor-count">0</span></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Supervisor Modal -->
+<div id="add-supervisor-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3 text-center">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Add New Supervisor</h3>
+            <form id="add-supervisor-form" class="mt-2">
+                <div class="mb-4">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2 ">Name</label>
+                    <input type="text" name="name" placeholder="Name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" name="email" placeholder="Email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                </div>
+                
+                
+                <div class="flex items-center justify-between">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Add Supervisor
+                    </button>
+                    <button type="button" id="close-add-supervisor-modal" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Supervisor Modal -->
+<div id="edit-supervisor-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3 text-center">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Edit Supervisor</h3>
+            <form id="edit-supervisor-form" class="mt-2">
+                <input type="hidden" id="edit-supervisor-id">
+                <div class="mb-4">
+                    <input type="text" id="edit-supervisor-name" name="name" placeholder="Name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                </div>
+                <div class="mb-4">
+                    <input type="email" id="edit-supervisor-email" name="email" placeholder="Email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                </div>
+                <div class="mb-4">
+                    <input type="text" id="edit-supervisor-unit" name="unit" placeholder="UNIT" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                </div>
+               
+                <div class="flex items-center justify-between">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Save Changes
+                    </button>
+                    <button type="button" id="close-edit-supervisor-modal" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+                <!-- Projects Section -->
+                <section id="projects-section" class="section space-y-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Manage Projects</h3>
+                        
+                        <table id="projects-table" class="w-full">
+                            <thead style="background-color: rgb(236, 235, 235);">
+                                <tr>
+                                    <th class="text-left">No.</th>
+                                    <th class="text-left">Student Name</th>
+                                    <th class="text-left">Title</th>
+                                    <th class="text-left">Supervisor</th>
+                                    <th class="text-left">Progress</th>
+                                    <th class="text-left">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Project data will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+              
+
+                <!-- Assignments Section -->
+                <section id="assignments-section" class="section space-y-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Assign Students to Supervisors</h3>
+                        <form id="assignment-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                            <div>
+                                <label for="supervisor-select" class="block text-sm font-medium text-gray-700 mb-1">Select Supervisor</label>
+                                <select id="supervisor-select" class="w-full p-2 border border-gray-300 rounded-md">
+                                    <option value="">Select Supervisor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="unit-select" class="block text-sm font-medium text-gray-700 mb-1">Select unit</label>
+                                <select id="unit-select" name="unit" class="w-full p-2 border border-gray-300 rounded-md">
+                                    <!-- Units will be populated dynamically -->
+                                </select>
+                            </div>
+                            <button id="assign-student-btn" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Assign Students</button>
+                        </form>
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">Current Assignments</h4>
+                            <table id="assignments-table" class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left">Supervisor</th>
+                                        <th class="text-left">Assigned Students</th>
+                                        <th class="text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Assignment data will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Units Section -->
+                <section id="units-section" class="section space-y-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Manage Units</h3>
+                        <div class="flex justify-between items-center mb-6">
+                            <button id="add-unit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+                                Add New Unit
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table id="units-table" class="min-w-full bg-white">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="py-2 px-4 text-left">Unit Code</th>
+                                        <th class="py-2 px-4 text-left">Unit Name</th>
+                                        <th class="py-2 px-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Units will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Unit Modal -->
+                    <div id="add-unit-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+                        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                            <div class="mt-3">
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Add New Unit</h3>
+                                <form id="add-unit-form">
+                                    <div class="mb-4">
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Unit Code</label>
+                                        <input type="text" name="unitCode" required
+                                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" oninput="this.value = this.value.toUpperCase()">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Unit Name</label>
+                                        <input type="text" name="unitName" required
+                                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                    </div>
+                                    <div class="flex justify-end space-x-4">
+                                        <button type="button" id="close-unit-modal"
+                                            class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                        <button type="submit"
+                                            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add Unit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Clear Unit Section -->
+                <section id="clear-unit-section" class="section hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-2xl font-bold mb-6">Clear Unit Data</h2>
+                        <div class="max-w-md mx-auto">
+                            <div class="mb-6">
+                                <label for="clear-unit-select" class="block text-sm font-medium text-gray-700 mb-2">Select Unit to Clear</label>
+                                <select id="clear-unit-select" class="w-full p-2 border border-gray-300 rounded-md">
+                                    <option value="">Select Unit</option>
+                                    <!-- Units will be populated dynamically -->
+                                </select>
+                            </div>
+                            
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-yellow-700">
+                                            Warning: This action will permanently delete all students and their projects from the selected unit. This action cannot be undone.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="clear-unit-btn" class="w-full bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                                Clear Unit Data
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../admin-script.js"></script>
+</body>
+
+</html>

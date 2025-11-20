@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Admin </title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="admin-style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3976/3976631.png">
+    <style>
+       
+
+        /* Loading overlay styles */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-animation {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+        }
+
+        .loading-animation i {
+            z-index: 2;
+            color: rgb(255, 255, 255); /* Black graduation cap */
+            font-size: 4rem; /* Adjust size as needed */
+        }
+
+        .rotating-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 6px solid transparent;
+            border-top-color: #6b0202; /* Tailwind's blue-500 color */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: #fff;
+            font-size: 1.5rem;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <h1 id="uniproject" class="login-logo">UniProject Admin</h1>
+        <form id="admin-login-form">
+            <div class="input-group">
+                <input type="text" id="admin-username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="admin-password" placeholder="Password" required>
+            </div>
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" id="remember-me"> Remember me
+                </label>
+                <a style="Color: #021b6b" href="#" class="forgot-password">Forgot your password?</a>
+            </div>
+            <button type="submit" class="btn-login">Sign in</button>
+        </form>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-animation">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="rotating-circle"></div>
+            </div>
+            <p class="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <script src="../admin-script.js"></script>
+</body>
+</html>

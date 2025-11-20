@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor  </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="supervisor-styles.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3976/3976631.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #660000 0%, #910202 100%);
+            padding: 1rem;
+            height: 8vh;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 0;
+            height: 100%;
+            
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        nav a {
+            margin-left: 1rem;
+            text-decoration: none;
+            color: #ffffff;
+        }
+        nav a.active {
+            color: #800000;
+            background-color: #ffffff;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        /* Loading overlay styles */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-animation {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+        }
+
+        .loading-animation i {
+            z-index: 2;
+            color: rgb(255, 255, 255); /* Black graduation cap */
+            font-size: 4rem; /* Adjust size as needed */
+        }
+
+        .rotating-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 6px solid transparent;
+            border-top-color: #800000; /* Tailwind's blue-500 color */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: #fff;
+            font-size: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>UniProject</span>
+            </div>
+            <nav>
+                <a href="#" class="active">Login</a>
+                <a href="#">Contacts</a>
+                <a href="#">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <form id="login-form" class="login-card">
+            <div class="text-center mb-8">
+                <h1 id="uniproject" class="login-logo">Supervisor LogIn</h1>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <a style="Color: #021b6b" href="#" id="forgot-password" class="forgot-password">Forgot your password?</a>
+            </div>
+            <div id="login-error-message" style="display: none; color: red;"></div>
+
+            <button type="submit" class="login-button">Sign in</button>
+        </form>
+    </div>
+    
+     <!-- Forgot Password Modal -->
+     <div id="forgot-password-modal" class="fixed  inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+        <div class="login-card bg-white p-6 rounded-lg shadow-lg w-96">
+            <h2 class="login-logo mb-4">Reset Password</h2>
+            <p class="text-gray-600 mb-4">Enter your email address to receive a temporary password.</p>
+            <form id="forgot-password-form">
+                <div class="input-group">
+                    <label for="reset-email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                    <input type="email" id="reset-email" 
+                           class="w-full p-2 border border-gray-300 rounded" 
+                           placeholder="Enter your email" required>
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="close-forgot-modal" 
+                            class="login-button bg-gray-200 hover:bg-gray-300 text-gray-700">
+                        Cancel
+                    </button>
+                    <button type="submit" 
+                            class="login-button">
+                        Send Reset Link
+                    </button>
+                </div>
+            </form>
+            <div id="reset-message" class="mt-3 text-sm hidden"></div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-animation">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="rotating-circle"></div>
+            </div>
+         
+        </div>
+    </div>
+
+   
+
+    <footer>
+        <script src="supervisor-script.js"></script>
+    </footer>
+</body>
+</html>

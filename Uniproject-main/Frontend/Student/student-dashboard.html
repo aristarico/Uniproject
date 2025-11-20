@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student </title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3976/3976631.png">
+    
+    <!-- External CSS for icons and styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="student-styles.css">
+
+    <!-- Internal CSS for quick styling -->
+    <style>
+      .sidebar {
+        background-color: #800000;
+            color: white;
+            transition: all 0.3s ease;
+            transition: transform 0.3s ease-in-out;
+          z-index: 999;
+         position: fixed; /* Make sidebar fixed on mobile */
+         height: 130vh;
+         left: 0;
+         top: 0;
+        }
+        .sidebar-hidden {
+     transform: translateX(-100%);
+}
+
+/* Adjust main content when sidebar is visible */
+    .content {
+    transition: margin-left 0.3s ease-in-out;
+    width: 100%;
+    margin-left: 0;
+}
+
+    @media screen and (min-width: 769px) {
+    .sidebar {
+        position: relative;
+    }
+    
+   
+}
+
+    @media screen and (max-width: 768px) {
+    .content.sidebar-visible {
+        margin-left: 16rem;
+    }
+}       
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem ;
+            transition: background-color 0.2s ease;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .sidebar-link i {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1.5rem 1rem;
+            background-color: #5f0101;
+            
+        }
+       
+
+        nav span{
+            padding: 5px;
+        }
+
+        /* Header styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #660000 0%, #910202 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            
+        }
+
+        .header-left h1{
+            color: white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .user-profile .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .user-profile .student-name {
+            margin-right: 5px;
+            color: white;
+        }
+
+        .user-profile i {
+            font-size: 12px;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+
+        .user-profile:hover i {
+            transform: translateY(2px);
+        }
+       
+
+        @media screen and (max-width: 480px) {
+            .user-profile .avatar {
+                display: none;
+            }
+            
+            .user-profile .student-name {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+  
+<div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center hidden">
+        <div class="text-white text-2xl">
+          <div class="loading-animation">
+            <i class="fas fa-graduation-cap text-4xl"></i>
+            <div class="rotating-circle"></div>
+          </div>
+          
+        </div>
+      </div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar navigation -->
+ <!-- Sidebar -->
+        
+ <aside class="sidebar w-64 flex flex-col">
+    <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        UniProject
+    </div>
+
+    <nav class="flex-grow">
+        <a href="#" id="dashboard-link"  class="sidebar-link active block py-2 px-4 mb-2 rounded hover:bg-gray-700" section="dashboard">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+        
+        <a href="#" id="submit-milestone-link" class="sidebar-link block py-2 px-4 mb-2 rounded hover:bg-gray-700" section="submit-milestone">
+            <i class="fas fa-file-alt"></i>
+            <span>Submit Milestone</span>
+        </a>
+        
+        <a href="#" id="feedback-link" class="sidebar-link block py-2 px-4 mb-2 rounded hover:bg-gray-700" section="feedback">
+            <i class="fas fa-comments"></i>
+            <span>Feedback</span>
+            <span class="feedback-badge">1</span>
+        </a>
+        <a href="#" id="schedule-link" class="sidebar-link block py-2 px-4 mb-2 rounded hover:bg-gray-700" section="schedule">
+            <i class="fas fa-calendar"></i>
+            <span>Schedule</span>
+        </a>
+        <a href="#" id="settings-link" class="sidebar-link block py-2 px-4 mb-2 rounded hover:bg-gray-700" section="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </a>
+    </nav>
+      
+    
+</aside>
+
+
+
+        <!-- Main content section -->
+        <main class="content">
+            <!-- Header with notifications and user profile -->
+            <header>
+                <div class="header-left">
+                    <div class="hamburger-menu">
+                        <div class="bar1"></div>
+                        <div class="bar2"></div>
+                        <div class="bar3"></div>
+                      </div>
+                    <h1 class="text-2xl font-bold text-black ml-5">Dashboard (Student)</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://cdn-icons-png.flaticon.com/512/17360/17360744.png" 
+                             alt="Student" 
+                             class="avatar mobile-hidden">
+                        <span class="student-name">Student</span>
+                        <i class="fas fa-chevron-down ml-2" style="color: white;"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard content: Stats and quick overview -->
+            <div class="dashboard-content" id="dashboard-section">
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <div class="stat-info">
+                            <h3>Current Project</h3>
+                            <p sty id="current-project">Loading..... </p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <div class="stat-info">
+                            <h3>Current Milestone</h3>
+                            <p id="current-milestone">Loading.....</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-info">
+                            <h3>Current milestone Deadline</h3>
+                            <p id="next-deadline">No available deadline</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <h3>Overall Progress</h3>
+                            <p id="overall-progress">Loading.....</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project progress and feedback sections -->
+                <div class="dashboard-grid">
+                    <!-- Project Progress Section -->
+                    <div class="grid-item project-progress">
+                        <h2 style="color: #800000;">Project Progress</h2>
+                        <div class="progress-bar">
+                            <div id="progress-bar-fill" class="progress" style="width: 0%; background-color: #033cd8;"></div>
+                        </div>
+                        <ul id="milestone-list">
+                            <!-- Milestone list will be populated dynamically -->
+                        </ul>
+                    </div>
+
+
+                    <!--Recent feedback-->
+                    <div class="grid-item recent-feedback">
+                        <h2 style="color: #800000;">Recent Feedback</h2>
+                        <div id="recent-feedback-container">
+                          <!-- Feedback items will be dynamically inserted here -->
+                        </div>
+                    </div>
+                    
+                    
+
+                    <!-- Helpful Resources Section -->
+                    <div class="grid-item resources">
+                        <h2 style="color: #800000;">Helpful Resources</h2>
+                        <ul class="resource-list">
+                            <!-- <li><a href="#" target="_blank"><i style="color: #800000;" class="fas fa-book"></i> Project Guidelines</a></li> -->
+                            <li><a href="https://apastyle.apa.org/instructional-aids/student-paper-setup-guide.pdf" target="_blank"><i style="color: #800000;" class="fas fa-file-pdf"></i> APA Citation Guide</a></li>
+                            <li><a href="https://youtu.be/nJza2kfI8GU?si=sufdO-J1EnrZChsT" target="_blank"><i style="color: #800000;" class="fas fa-video"></i> Research Methods Tutorial</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- Submit Milestone Section -->
+            <section id="submit-milestone-section" class="section hidden">
+                <h2 class="text-2xl font-bold mb-6">Submit Milestone</h2>
+                
+                <form id="milestone-submission-form" class="space-y-6">
+                    <div class="form-group">
+                      <label for="milestone-select" class="block text-sm font-medium text-gray-700">Select Milestone</label>
+                      <select id="milestone-select" name="milestone" required
+                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        
+                      </select>
+                    </div>
+                  
+                    <div class="form-group">
+                      <label for="submission-type" class="block text-sm font-medium text-gray-700">Submission Type</label>
+                      <select id="submission-type" name="submissionType" required
+                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="new">New milestone</option>
+                        <option value="correction" disabled>Correction</option>
+                      </select>
+                    </div>
+                  
+                    <div id="milestone-1-fields" class="milestone-fields">
+                      <div class="form-group">
+                        <label for="project-title" class="block text-sm font-medium text-gray-700">Project Title</label>
+                        <input type="text" id="project-title" name="projectTitle" required
+                          class="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Enter project title" oninput="this.value = this.value.toUpperCase()">
+                      </div>
+                    </div>
+                  
+                    <div class="form-group">
+                      <label for="document-upload" class="block text-sm font-medium text-gray-700">Upload Document (PDF format) </label>
+                      <input type="file" id="document-upload" name="document" accept=".pdf" required
+                        class="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                      <p class="mt-1 text-sm text-gray-500">Only PDF files are accepted. Need to convert your file to PDF? <a href="https://www.ilovepdf.com/word_to_pdf" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Click here</a></p>
+                    </div>
+                  
+                    <div class="form-group">
+                      <button type="submit" id="submit-milestone-btn">
+                        Submit Milestone
+                      </button>
+                    </div>
+                  </form>
+              </section>
+
+
+
+
+            <!-- Supervisor Feedback Section -->
+            <div id="feedback-section" class="section hidden">
+                <h2>Supervisor Feedback</h2>
+                <div class="feedback-list">
+                    <!-- Feedback items will be dynamically populated here -->
+                </div>
+                <div class="feedback-pagination">
+                    <button id="prev-feedback" class="btn-secondary"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span id="feedback-page-info">Page 1 of 1</span>
+                    <button id="next-feedback" class="btn-secondary">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+
+
+            
+
+           <!-- Schedule Section -->
+<div id="schedule-section" class="section hidden">
+    <h2>Project Deadline</h2>
+    <div class="timeline-container">
+      <div class="timeline">
+        <!-- Timeline Items for each Milestone will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+  
+
+                        
+
+
+
+
+
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="section hidden">
+                <h2>Settings</h2>
+                <div class="settings-container">
+                    <!-- Profile Settings -->
+                    <div class="settings-section">
+                        <h3>Profile Settings</h3>
+                        <div class="form-group">
+                            <label for="profile-name">Name</label>
+                            <input type="text" id="profile-name"  readonly />
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" readonly/>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password"> New Password</label>
+                            <input type="password" id="new-password" placeholder="Enter New pasword"/>
+                            <button id="change-password-btn" class="btn-primary">Change Password</button>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-section">
+                        <h3>Notification Settings</h3>
+                        <div class="form-group">
+                            <label for="notification-email">Email Notifications</label>
+                            <select id="notification-email">
+                                <option value="on">On</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notification-desktop">Desktop Notifications</label>
+                            <select id="notification-desktop">
+                                <option value="on">On</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Project Settings -->
+                    <div class="settings-section">
+                        <h3>Project Settings</h3>
+                        <div class="form-group">
+                            <label for="project-deadline-reminder">Deadline Reminder</label>
+                            <select id="project-deadline-reminder">
+                                <option value="1">1 Week</option>
+                                <option value="2">2 Weeks</option>
+                                <option value="3">1 Month</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-visibility">Project Visibility</label>
+                            <select id="project-visibility">
+                                <option value="public">Public</option>
+                                <option value="private">Private</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    
+
+                    
+                  
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- External JavaScript file -->
+    <script src="../script.js"></script>
+    
+<script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const hamburgerMenu = document.querySelector('.hamburger-menu');
+      const sidebar = document.querySelector('.sidebar');
+      const content = document.querySelector('.content');
+      const profileSection = document.querySelector('.profile-section');
+      const sidebarLinks = document.querySelectorAll('.sidebar-link');
+      let isSidebarVisible = window.innerWidth > 768;
+    
+      // Function to toggle sidebar and profile visibility
+      function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        
+        // Toggle profile section visibility
+        if (sidebar.classList.contains('active')) {
+            if (profileSection) profileSection.style.display = 'block';
+        } else {
+            if (profileSection) profileSection.style.display = 'none';
+        }
+        
+        isSidebarVisible = !isSidebarVisible;
+      }
+    
+      
+      sidebarLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 768) {
+            toggleSidebar();
+          }
+        });
+      });
+    
+      // Initial state for profile section on mobile
+      if (window.innerWidth <= 768) {
+          if (profileSection) profileSection.style.display = 'none';
+      }
+    
+     
+      hamburgerMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidebar();
+      });
+    
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768 && 
+            isSidebarVisible && 
+            !sidebar.contains(e.target) && 
+            !hamburgerMenu.contains(e.target)) {
+          toggleSidebar();
+        }
+      });
+    
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove('active');
+          content.classList.remove('sidebar-visible');
+          if (profileSection) profileSection.style.display = 'block';
+          isSidebarVisible = true;
+        } else {
+          sidebar.classList.remove('active');
+          content.classList.remove('sidebar-visible');
+          if (profileSection) profileSection.style.display = 'none';
+          isSidebarVisible = false;
+        }
+      });
+    });
+    </script>
+</body>
+</html>
